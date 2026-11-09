@@ -31,7 +31,7 @@ mainNav.addEventListener("click", () => {
   menuToggle.setAttribute("aria-expanded", "false");
 });
 
-const weddingDate = new Date("2030-04-16T11:30:00");
+const weddingDate = new Date("2027-01-09T08:00:00");
 function updateCountdown() {
   const distance = Math.max(0, weddingDate.getTime() - Date.now());
   const days = Math.floor(distance / 86400000);
