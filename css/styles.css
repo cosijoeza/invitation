@@ -58,7 +58,7 @@ body {
 .couple p { color: #777; font-size: .82rem; line-height: 1.9; }
 .couple-image img { width: 100%; max-height: 520px; object-fit: contain; }
 
-.events { padding: 4rem 8%; background: var(--cream); }
+.events { padding: 0px; background: var(--cream); }
 .event-card { max-width: 1100px; margin: 0 auto 4rem; display: grid; grid-template-columns: 1fr 1fr; background: white; }
 .event-card:last-child { margin-bottom: 0; }
 /* .event-map { min-height: 390px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; color: white; background: linear-gradient(rgba(54,74,59,.45),rgba(54,74,59,.45)), url("https://wedding.nicdark.com/wedding-day/wp-content/uploads/sites/7/2023/02/c-paral-01.jpg") center/cover; } */
@@ -132,7 +132,6 @@ body {
   .event-card, .event-card.reverse { grid-template-columns: 1fr; }
   .event-card.reverse .event-copy { grid-row: 2; }
   .event-map { min-height: 300px; }
-  .events { padding: 3rem 5%; }
   .organization-grid { grid-template-columns: 1fr; }
   .gallery-track { grid-auto-columns: 100%; }
   .gallery-track img { height: 320px; }
