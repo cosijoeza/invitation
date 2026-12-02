@@ -1,5 +1,29 @@
 "use strict";
 
+const backgroundMusic = document.getElementById("background-music");
+backgroundMusic.volume = 0.4;
+
+function removeMusicInteractionListeners() {
+  document.removeEventListener("pointerdown", startBackgroundMusic);
+  document.removeEventListener("keydown", startBackgroundMusic);
+}
+
+function startBackgroundMusic() {
+  const playPromise = backgroundMusic.play();
+
+  if (playPromise !== undefined) {
+    playPromise
+      .then(removeMusicInteractionListeners)
+      .catch(() => {
+        // Autoplay restrictions may still prevent playback until a later interaction.
+      });
+  }
+}
+
+window.addEventListener("load", startBackgroundMusic);
+document.addEventListener("pointerdown", startBackgroundMusic);
+document.addEventListener("keydown", startBackgroundMusic);
+
 const heroSlides = [...document.querySelectorAll(".hero-slide")];
 const heroDots = [...document.querySelectorAll(".hero-dots button")];
 let heroIndex = 0;

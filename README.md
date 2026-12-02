@@ -11,11 +11,12 @@ A static wedding invitation recreated from the design at https://wedding.nicdark
 │   └── styles.css
 ├── js/
 │   └── main.js
+├── audio/
+│   └── cancion.ogg
 ├── assets/
 │   └── README.md
 ├── README.md
-├── IMPLEMENTATION_GUIDE.md
-└── prompt.md
+└── IMPLEMENTATION_GUIDE.md
 ```
 
 ## Setup
@@ -34,8 +35,14 @@ Then visit `http://localhost:8000`.
 
 - Add page markup to `index.html`.
 - Add reusable and responsive styles to `css/styles.css`.
-- Add interactive behavior to `js/main.js`.
-- Store media files in `assets/`.
+- Add interactive behavior to `js/main.js`, including the background music playback fallback.
+- Store local audio files in `audio/` and document other media assets in `assets/`.
+
+## Background music
+
+The invitation plays `audio/cancion.ogg` as a continuously looping, background track. The initial volume is set to `0.4`.
+
+Browsers may block audio autoplay. The script first attempts to start the track when the page loads, then retries on the first pointer or keyboard interaction if playback was blocked. There is intentionally no pause or stop control.
 
 See `IMPLEMENTATION_GUIDE.md` for maintenance details.
 
