@@ -121,7 +121,7 @@ body {
   .main-nav { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; background: rgba(77,91,78,.97); }
   .main-nav.open { display: flex; }
   .main-nav a { font-family: "Playfair Display", serif; font-size: 1.4rem; text-transform: none; }
-  .hero { height: 100vh; min-height: 480px; }
+  .hero { height: 118vh; min-height: 480px; }
   .hero-title h1 { font-size: 3.4rem; }
   .countdown { padding: 2rem 4%; }
   .countdown-heading h2 { font-size: 2.5rem; }
