@@ -20,6 +20,9 @@ body {
   font-family: "Montserrat", sans-serif;
 }
 
+.box-front {background-image: url("../img/engaged/engaged_6.JPG");background-position: center center;background-size: cover;}
+.box-layer {position: absolute; width: 100%; height: 100%; transition: all 0.5s ease-in-out;}
+
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 1000; padding: .75rem 1rem; background: white; }
 .skip-link:focus { top: 1rem; }
