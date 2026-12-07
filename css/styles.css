@@ -65,7 +65,7 @@ body {
 .couple h3 { margin-top: 0; font-size: .72rem; text-transform: uppercase; letter-spacing: .15em; }
 .couple p { color: #777; font-size: .82rem; line-height: 1.9; }
 .couple-image img { width: 100%; max-height: 520px; object-fit: contain; }
-.couple-img-font{  width: 100%; height: 1050px; background-image: url("../img/engaged/engaged_0.JPG");min-height: 450px;background-attachment: fixed;background-position: center;background-repeat: no-repeat;background-size: cover;display: flex;align-items: center;justify-content: center;color: white; padding:35px 31px !important;}
+.couple-img-font{  width: 100%; height: 1050px; background-image: url("../img/couple/couple_0.JPG.JPG");min-height: 450px;background-attachment: fixed;background-position: center;background-repeat: no-repeat;background-size: cover;display: flex;align-items: center;justify-content: center;color: white; padding:35px 31px !important;}
 .couple-letter {background-size: cover;background-position: center;background-repeat: no-repeat;}
 .couple-img-groom { background-image: url("../img/fonts/bg-watercolor-02.jpg"); margin:15px 0px; }
 .couple-img-bride { background-image: url("../img/fonts/bg-watercolor.jpg"); }
@@ -124,7 +124,7 @@ body {
 @media (max-width: 900px) {
   .countdown { grid-template-columns: 1fr; text-align: center; }
   .couple { grid-template-columns: 1fr 220px 1fr; gap: 1rem; padding-inline: 4%; }
-  .event-copy { padding: 2rem; }
+  .event-copy { padding: 1rem; text-align: center; }
   .organization-grid { gap: 2rem; }
   .after-party > div { margin-left: 40%; }
 }
