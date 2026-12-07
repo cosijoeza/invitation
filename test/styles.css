@@ -1,0 +1,33 @@
+.parallax {
+  /* Imagen de fondo */
+  background-image: url("../img/engaged/engaged_0.JPG");
+
+  /* Altura mínima para apreciar el efecto */
+  min-height: 450px;
+
+  /* Clave del efecto parallax */
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  /* Opcional: centrar el texto interno */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.contenido {
+  height: 500px;
+  padding: 20px;
+}
+
+.image-font {
+  width: 100%;
+  height: 900px;
+  background-image: url("../img/engaged/engaged_0.JPG");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
