@@ -85,6 +85,6 @@ window.addEventListener("resize", () => showGallery(galleryIndex));
 
 document.querySelector(".rsvp-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  document.querySelector(".form-status").textContent = "Thank you. Your response has been received.";
+  document.querySelector(".form-status").textContent = "Gracias. Tu respuesta ha sido recibida.";
   event.currentTarget.reset();
 });
