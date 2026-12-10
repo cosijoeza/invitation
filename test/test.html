@@ -2,36 +2,94 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Document</title>
 </head>
+<style>
+  /* Hace que cualquier salto en la página sea suave */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Creamos secciones altas para forzar que haya barra de scroll */
+  section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #inicio {
+    background-color: #f0f4f8;
+  }
+
+  #medio {
+    background-color: #d9e2ec;
+  }
+
+  #final {
+    background-color: #bcccdc;
+  }
+
+  .boton {
+    padding: 12px 24px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 15px;
+  }
+</style>
 
 <body>
-    <div class="contenido">
-        <p>Desplázate hacia abajo para ver el efecto...</p>
-    </div>
+  <div class="contenido">
+    <p>Desplázate hacia abajo para ver el efecto...</p>
+  </div>
 
 
 
-    <div class="contenido">
-        <p>Más contenido debajo de la sección parallax.</p>
+  <div class="contenido">
+    <p>Más contenido debajo de la sección parallax.</p>
+  </div>
+  <div class="contenido">
+    <p>Más contenido debajo de la sección parallax.</p>
+  </div>
+  <div class="cont">
+    <div class="parallax">
+      <h2>Texto sobre el fondo parallax</h2>
     </div>
-    <div class="contenido">
-        <p>Más contenido debajo de la sección parallax.</p>
-    </div>
-    <div class="cont">
-        <div class="parallax">
-            <h2>Texto sobre el fondo parallax</h2>
-        </div>
-    </div>
-    <div class="contenido">
-        <p>Más contenido debajo de la sección parallax.</p>
-    </div>
-    <div class="contenido">
-        <p>Más contenido debajo de la sección parallax.</p>
-    </div>
+  </div>
+  <div class="contenido">
+    <p>Más contenido debajo de la sección parallax.</p>
+  </div>
+  <div class="contenido">
+    <p>Más contenido debajo de la sección parallax.</p>
+  </div>
+  <div>
+    <a href="../index.html">Ver mapa</a>
+  </div>
+  <script>
+    // Opción automática con JavaScript al cargar la página
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth'
+        });
+      }, 2000); // 2000 milisegundos = 2 segundos de espera
+    });
+  </script>
 </body>
 
 </html>
