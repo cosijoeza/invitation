@@ -80,7 +80,6 @@ body {
 .events { padding: 0px; background: var(--cream); }
 .event-card { max-width: 1100px; margin: 0 auto 4rem; display: grid; grid-template-columns: 1fr 1fr; background: white; }
 .event-card:last-child { margin-bottom: 0; }
-/* .event-map { min-height: 390px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; color: white; background: linear-gradient(rgba(54,74,59,.45),rgba(54,74,59,.45)), url("https://wedding.nicdark.com/wedding-day/wp-content/uploads/sites/7/2023/02/c-paral-01.jpg") center/cover; } */
 .event-map { min-height: 390px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; color: white; background: linear-gradient(rgba(54,74,59,.45),rgba(54,74,59,.45)), url("../img/event/event_000.JPG") center/cover; }
 .event-card.reverse .event-map { background-image: linear-gradient(rgba(54,74,59,.45),rgba(54,74,59,.45)), url("https://wedding.nicdark.com/wedding-day/wp-content/uploads/sites/7/2023/02/c-paral-14.jpg"); }
 .event-map h3 { margin: .5rem 0; font-family: "Playfair Display", serif; font-size: 1.8rem; }
@@ -113,10 +112,16 @@ body {
 .after-party span { font-size: .68rem; text-transform: uppercase; letter-spacing: .15em; }
 .after-party h2 { margin: .4rem 0 1.5rem; font-family: "Playfair Display", serif; font-size: 3rem; }
 .after-party p { font-size: .82rem; line-height: 1.9; }
+
 .vendors { background: #9CAB8D; }
+.vendors-font{background-image: url("../img/fonts/bg-watercolor-05.jpg"); background-repeat: no-repeat; padding: 35px 40px;}
+.vendors-happiness {width: 102%;}
 .vendors p { margin: 0px; color: #505050; }
-.vendors h1 { font-family: "Great Vibes", cursive; }
-.vendors-font{background-image: url("../img/fonts/gr-leaf-04.png"); background-repeat: no-repeat; padding: 65px;}
+.vendors h1 { font-family: "Great Vibes", cursive; color:#ffffff; margin: 3px 0px; -webkit-text-stroke: 0.015px #000000;}
+.vendors h3 { color: #505050; }
+.vendors h4 { color: #505050; }
+.vendors article div{ padding: 4px 0px; }
+
 .section-heading.light { color: white; }
 .vendor-grid { max-width: 1000px; margin: 2rem auto 0; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; gap: 2rem; }
 .vendor-grid img { width: 100%; max-width: 110px; margin: auto; filter: brightness(0) invert(1); opacity: .75; }
