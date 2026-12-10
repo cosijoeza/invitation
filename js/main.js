@@ -72,16 +72,51 @@ setInterval(updateCountdown, 1000);
 
 const galleryTrack = document.querySelector(".gallery-track");
 const galleryImages = [...galleryTrack.querySelectorAll("img")];
+const carousel = document.querySelector(".gallery-carousel");
+
 let galleryIndex = 0;
-function showGallery(index) {
-  galleryIndex = (index + galleryImages.length) % galleryImages.length;
-  const visible = window.innerWidth < 700 ? 1 : 2;
-  const offset = Math.min(galleryIndex, galleryImages.length - visible);
-  galleryTrack.style.transform = `translateX(-${offset * (100 / visible)}%)`;
+const autoplayDelay = 2000; // 2 segundos: ritmo medianamente rápido
+let autoplayTimer = null;
+
+function getVisibleCount() {
+  return window.innerWidth < 700 ? 1 : 2;
 }
-document.querySelector(".gallery-prev").addEventListener("click", () => showGallery(galleryIndex - 1));
-document.querySelector(".gallery-next").addEventListener("click", () => showGallery(galleryIndex + 1));
+
+function showGallery(index) {
+  const visible = getVisibleCount();
+  const maxIndex = Math.max(0, galleryImages.length - visible);
+
+  if (index > maxIndex) {
+    galleryIndex = 0;
+  } else if (index < 0) {
+    galleryIndex = maxIndex;
+  } else {
+    galleryIndex = index;
+  }
+
+  galleryTrack.style.transform = `translateX(-${galleryIndex * (100 / visible)}%)`;
+}
+
+function startAutoplay() {
+  stopAutoplay();
+  autoplayTimer = setInterval(() => {
+    showGallery(galleryIndex + 1);
+  }, autoplayDelay);
+}
+
+function stopAutoplay() {
+  if (autoplayTimer) {
+    clearInterval(autoplayTimer);
+    autoplayTimer = null;
+  }
+}
+
+carousel.addEventListener("mouseenter", stopAutoplay);
+carousel.addEventListener("mouseleave", startAutoplay);
 window.addEventListener("resize", () => showGallery(galleryIndex));
+
+showGallery(0);
+startAutoplay();
 
 document.querySelector(".rsvp-form").addEventListener("submit", (event) => {
   event.preventDefault();
