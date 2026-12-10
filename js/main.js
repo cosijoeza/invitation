@@ -88,3 +88,156 @@ document.querySelector(".rsvp-form").addEventListener("submit", (event) => {
   document.querySelector(".form-status").textContent = "Gracias. Tu respuesta ha sido recibida.";
   event.currentTarget.reset();
 });
+
+const autoScroll = (() => {
+  const CONFIG = {
+    speed: 40,
+  };
+
+  let active = false;
+  let initialTimer = null;
+  let frameId = null;
+  let previousTime = null;
+  let phase = "down";
+  let rsvpTarget = 0;
+
+  const root = document.documentElement;
+  const hero = document.querySelector(".hero");
+  const rsvp = document.querySelector(".rsvp");
+
+  function stop({ removeListeners = true } = {}) {
+    active = false;
+
+    if (initialTimer !== null) {
+      window.clearTimeout(initialTimer);
+      initialTimer = null;
+    }
+
+    if (frameId !== null) {
+      window.cancelAnimationFrame(frameId);
+      frameId = null;
+    }
+
+    previousTime = null;
+    root.classList.remove("auto-scroll-active");
+
+    if (removeListeners) {
+      removeCancellationListeners();
+    }
+  }
+
+  function cancel() {
+    stop();
+  }
+
+  function removeCancellationListeners() {
+    document.removeEventListener("click", cancel);
+    document.removeEventListener("touchstart", cancel);
+    document.removeEventListener("wheel", cancel);
+    document.removeEventListener("keydown", cancelKey);
+  }
+
+  function cancelKey(event) {
+    if (
+      event.key === "ArrowDown" ||
+      event.key === "ArrowUp" ||
+      event.key === " " ||
+      event.key === "PageDown" ||
+      event.key === "PageUp"
+    ) {
+      cancel();
+    }
+  }
+
+  function addCancellationListeners() {
+    document.addEventListener("click", cancel, { passive: true });
+    document.addEventListener("touchstart", cancel, { passive: true });
+    document.addEventListener("wheel", cancel, { passive: true });
+    document.addEventListener("keydown", cancelKey);
+  }
+
+  function animate(timestamp) {
+    if (!active) {
+      return;
+    }
+
+    if (previousTime === null) {
+      previousTime = timestamp;
+    }
+
+    const elapsedSeconds = (timestamp - previousTime) / 1000;
+    previousTime = timestamp;
+    const distance = CONFIG.speed * elapsedSeconds;
+
+    if (phase === "down") {
+      const documentBottom = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+
+      const nextPosition = Math.min(window.scrollY + distance, documentBottom);
+      window.scrollTo(0, nextPosition);
+
+      if (nextPosition >= documentBottom - 1) {
+        phase = "up";
+        previousTime = null;
+      }
+    } else {
+      const nextPosition = Math.max(window.scrollY - distance, rsvpTarget);
+      window.scrollTo(0, nextPosition);
+
+      if (nextPosition <= rsvpTarget + 1) {
+        stop();
+        return;
+      }
+    }
+
+    frameId = window.requestAnimationFrame(animate);
+  }
+
+  function start() {
+    if (
+      !hero ||
+      !rsvp ||
+      (window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+
+    active = true;
+    phase = "down";
+    previousTime = null;
+
+    rsvpTarget = Math.min(
+      rsvp.getBoundingClientRect().top + window.scrollY,
+      Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      )
+    );
+
+    window.scrollTo(0, hero.getBoundingClientRect().top + window.scrollY);
+    root.classList.add("auto-scroll-active");
+    addCancellationListeners();
+
+    initialTimer = window.setTimeout(() => {
+      initialTimer = null;
+      if (active) {
+        frameId = window.requestAnimationFrame(animate);
+      }
+    }, CONFIG.initialDelay);
+  }
+
+  function initialize() {
+    if (document.readyState === "complete") {
+      start();
+    } else {
+      window.addEventListener("load", start, { once: true });
+    }
+  }
+
+  return { initialize };
+})();
+
+autoScroll.initialize();
