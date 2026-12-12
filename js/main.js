@@ -72,19 +72,207 @@ setInterval(updateCountdown, 1000);
 
 const galleryTrack = document.querySelector(".gallery-track");
 const galleryImages = [...galleryTrack.querySelectorAll("img")];
+const carousel = document.querySelector(".gallery-carousel");
+
 let galleryIndex = 0;
-function showGallery(index) {
-  galleryIndex = (index + galleryImages.length) % galleryImages.length;
-  const visible = window.innerWidth < 700 ? 1 : 2;
-  const offset = Math.min(galleryIndex, galleryImages.length - visible);
-  galleryTrack.style.transform = `translateX(-${offset * (100 / visible)}%)`;
+const autoplayDelay = 2000; // 2 segundos: ritmo medianamente rápido
+let autoplayTimer = null;
+
+function getVisibleCount() {
+  return window.innerWidth < 700 ? 1 : 2;
 }
-document.querySelector(".gallery-prev").addEventListener("click", () => showGallery(galleryIndex - 1));
-document.querySelector(".gallery-next").addEventListener("click", () => showGallery(galleryIndex + 1));
+
+function showGallery(index) {
+  const visible = getVisibleCount();
+  const maxIndex = Math.max(0, galleryImages.length - visible);
+
+  if (index > maxIndex) {
+    galleryIndex = 0;
+  } else if (index < 0) {
+    galleryIndex = maxIndex;
+  } else {
+    galleryIndex = index;
+  }
+
+  galleryTrack.style.transform = `translateX(-${galleryIndex * (100 / visible)}%)`;
+}
+
+function startAutoplay() {
+  stopAutoplay();
+  autoplayTimer = setInterval(() => {
+    showGallery(galleryIndex + 1);
+  }, autoplayDelay);
+}
+
+function stopAutoplay() {
+  if (autoplayTimer) {
+    clearInterval(autoplayTimer);
+    autoplayTimer = null;
+  }
+}
+
+carousel.addEventListener("mouseenter", stopAutoplay);
+carousel.addEventListener("mouseleave", startAutoplay);
 window.addEventListener("resize", () => showGallery(galleryIndex));
+
+showGallery(0);
+startAutoplay();
 
 document.querySelector(".rsvp-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  document.querySelector(".form-status").textContent = "Thank you. Your response has been received.";
+  document.querySelector(".form-status").textContent = "Gracias. Tu respuesta ha sido recibida.";
   event.currentTarget.reset();
 });
+
+const autoScroll = (() => {
+  const CONFIG = {
+    speed: 40,
+  };
+
+  let active = false;
+  let initialTimer = null;
+  let frameId = null;
+  let previousTime = null;
+  let phase = "down";
+  let rsvpTarget = 0;
+
+  const root = document.documentElement;
+  const hero = document.querySelector(".hero");
+  const rsvp = document.querySelector(".rsvp");
+
+  function stop({ removeListeners = true } = {}) {
+    active = false;
+
+    if (initialTimer !== null) {
+      window.clearTimeout(initialTimer);
+      initialTimer = null;
+    }
+
+    if (frameId !== null) {
+      window.cancelAnimationFrame(frameId);
+      frameId = null;
+    }
+
+    previousTime = null;
+    root.classList.remove("auto-scroll-active");
+
+    if (removeListeners) {
+      removeCancellationListeners();
+    }
+  }
+
+  function cancel() {
+    stop();
+  }
+
+  function removeCancellationListeners() {
+    document.removeEventListener("click", cancel);
+    document.removeEventListener("touchstart", cancel);
+    document.removeEventListener("wheel", cancel);
+    document.removeEventListener("keydown", cancelKey);
+  }
+
+  function cancelKey(event) {
+    if (
+      event.key === "ArrowDown" ||
+      event.key === "ArrowUp" ||
+      event.key === " " ||
+      event.key === "PageDown" ||
+      event.key === "PageUp"
+    ) {
+      cancel();
+    }
+  }
+
+  function addCancellationListeners() {
+    document.addEventListener("click", cancel, { passive: true });
+    document.addEventListener("touchstart", cancel, { passive: true });
+    document.addEventListener("wheel", cancel, { passive: true });
+    document.addEventListener("keydown", cancelKey);
+  }
+
+  function animate(timestamp) {
+    if (!active) {
+      return;
+    }
+
+    if (previousTime === null) {
+      previousTime = timestamp;
+    }
+
+    const elapsedSeconds = (timestamp - previousTime) / 1000;
+    previousTime = timestamp;
+    const distance = CONFIG.speed * elapsedSeconds;
+
+    if (phase === "down") {
+      const documentBottom = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+
+      const nextPosition = Math.min(window.scrollY + distance, documentBottom);
+      window.scrollTo(0, nextPosition);
+
+      if (nextPosition >= documentBottom - 1) {
+        phase = "up";
+        previousTime = null;
+      }
+    } else {
+      const nextPosition = Math.max(window.scrollY - distance, rsvpTarget);
+      window.scrollTo(0, nextPosition);
+
+      if (nextPosition <= rsvpTarget + 1) {
+        stop();
+        return;
+      }
+    }
+
+    frameId = window.requestAnimationFrame(animate);
+  }
+
+  function start() {
+    if (
+      !hero ||
+      !rsvp ||
+      (window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+
+    active = true;
+    phase = "down";
+    previousTime = null;
+
+    rsvpTarget = Math.min(
+      rsvp.getBoundingClientRect().top + window.scrollY,
+      Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      )
+    );
+
+    window.scrollTo(0, hero.getBoundingClientRect().top + window.scrollY);
+    root.classList.add("auto-scroll-active");
+    addCancellationListeners();
+
+    initialTimer = window.setTimeout(() => {
+      initialTimer = null;
+      if (active) {
+        frameId = window.requestAnimationFrame(animate);
+      }
+    }, CONFIG.initialDelay);
+  }
+
+  function initialize() {
+    if (document.readyState === "complete") {
+      start();
+    } else {
+      window.addEventListener("load", start, { once: true });
+    }
+  }
+
+  return { initialize };
+})();
+
+autoScroll.initialize();
