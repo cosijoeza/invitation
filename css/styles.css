@@ -256,7 +256,7 @@ img {
 .welcome-content p {
   margin: 1rem 0 0;
   font-family: "Playfair Display", serif;
-  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  font-size: clamp(2rem, 2.4vw, 1.5rem);
   letter-spacing: 0.06em;
 }
 
@@ -278,6 +278,7 @@ img {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+  background-color: #FFFFFF33
 }
 
 .welcome-cover.is-opening .welcome-content {
