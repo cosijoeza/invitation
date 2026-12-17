@@ -48,7 +48,7 @@ body {
 .hero-title { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); width: 90%; text-align: center; color: white; text-shadow: 0 2px 9px rgba(0,0,0,.28); }
 .hero-title h1 { margin: 0; font-family: "Great Vibes", cursive; font-size: clamp(3rem, 7vw, 6rem); font-weight: 400; line-height: 1.1; }
 .hero-title p { margin-top: 1rem; font-family: "Playfair Display", serif; font-size: clamp(.9rem, 2vw, 1.35rem); letter-spacing: .08em; }
-.hero-arrow { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: white; font-size: 2.5rem; cursor: pointer; text-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.hero-arrow { display:none; position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: white; font-size: 2.5rem; cursor: pointer; text-shadow: 0 2px 6px rgba(0,0,0,.35); }
 .hero-prev { left: 1rem; } .hero-next { right: 1rem; }
 .hero-dots { position: absolute; z-index: 3; bottom: 1.25rem; left: 50%; display: flex; gap: .5rem; }
 .hero-dots button { width: 7px; height: 7px; border: 0; border-radius: 50%; padding: 0; background: rgba(255,255,255,.55); }
@@ -100,6 +100,10 @@ body {
 .gallery-track { display: grid; grid-auto-flow: column; grid-auto-columns: 50%; transition: transform .45s ease-in-out; }
 .gallery-track img { width: 100%; height: 350px; object-fit: cover; display: block; }
 
+.number {padding: 10px;}
+.number-font{background-image: url("../img/fonts/gr-leaf-09.png"); background-repeat: no-repeat; padding: 65px 40px;}
+.number h1 { margin: 0px;}
+
 @media (max-width: 699px) {
   .organization-grid { grid-template-columns: 1fr; gap: 2rem; }
   .gallery-track { grid-auto-columns: 100%; }
@@ -124,20 +128,21 @@ body {
 .vendors-font{background-image: url("../img/fonts/bg-watercolor-05.jpg"); background-repeat: no-repeat; padding: 35px 40px;}
 .vendors-happiness {width: 102%;}
 .vendors p { margin: 0px; color: #505050; }
-.vendors h1 { font-family: "Great Vibes", cursive; color:#ffffff; margin: 3px 0px; /*-webkit-text-stroke: 0.015px #000000;*/}
+.vendors h1 { font-family: "Great Vibes", cursive; color:#000; margin: 3px 0px; /*-webkit-text-stroke: 0.015px #000000;*/}
 .vendors h3 { color: #505050; }
 .vendors h4 { color: #505050; }
 .vendors article div{ padding: 4px 0px; }
 
+.gratitude { background: #9CAB8D; }
+.gratitude-font{background-image: url("../img/fonts/bg-watercolor-05.jpg"); background-repeat: no-repeat; padding: 5px 40px;}
+.gratitude-happiness {width: 102%;}
+.gratitude h1 { font-family: "Great Vibes", cursive; color:#505050; margin: 3px 0px; /*webkit-text-stroke: 0.015px #000000;*/}
+.gratitude h4 { margin: 10px; color: #505050; }
+
+
 .section-heading.light { color: white; }
 .vendor-grid { max-width: 1000px; margin: 2rem auto 0; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; gap: 2rem; }
 .vendor-grid img { width: 100%; max-width: 110px; margin: auto; filter: brightness(0) invert(1); opacity: .75; }
-.rsvp { padding: 5rem 8%; background: var(--cream); }
-.rsvp-form { max-width: 900px; margin: 2rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 1rem; align-items: end; }
-.rsvp-form label { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
-.rsvp-form input, .rsvp-form select { width: 100%; margin-top: .5rem; padding: .85rem; border: 1px solid #ddd; background: white; font: inherit; }
-.rsvp-form button { height: 44px; padding: 0 1.7rem; border: 0; background: var(--sage); color: white; cursor: pointer; text-transform: uppercase; }
-.form-status { text-align: center; }
 .blog { min-height: 220px; padding: 5rem 8%; }
 
 @media (max-width: 900px) {
@@ -156,7 +161,7 @@ body {
   .main-nav.open { display: flex; }
   .main-nav a { font-family: "Playfair Display", serif; font-size: 1.4rem; text-transform: none; }
   .hero { height: 118vh; min-height: 480px; }
-  .hero-title h1 { font-size: 3.4rem; }
+  .hero-title h1 { margin: 175px 0px 0px 0px;font-size: 3.4rem; }
   .countdown { padding: 2rem 4%; }
   .countdown-heading h2 { font-size: 2.5rem; }
   .countdown-values strong { font-size: 2.6rem; }
@@ -188,4 +193,104 @@ body {
 img {
   display: block;
   max-width: 100%;
+}
+
+/* Wedding invitation cover */
+.cover-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.welcome-cover {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.welcome-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000;
+  opacity: 0;
+  transition: opacity 800ms ease-in-out;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 760px;
+  text-align: center;
+  color: #fff;
+  background: transparent;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  opacity: 1;
+  transition: opacity 800ms ease-in-out;
+}
+
+.welcome-content h1 {
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3.2rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.welcome-content p {
+  margin: 1rem 0 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  letter-spacing: 0.06em;
+}
+
+.welcome-content p + p {
+  margin-top: 0.5rem;
+  font-size: clamp(0.82rem, 1.8vw, 1.05rem);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.welcome-content .welcome-open,
+.event-map a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.2rem;
+  color: white;
+  border-bottom: 1px solid white;
+  text-decoration: none;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.welcome-cover.is-opening .welcome-content {
+  opacity: 0;
+}
+
+.welcome-cover.is-opening .welcome-overlay {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-content,
+  .welcome-overlay {
+    transition-duration: 800ms;
+  }
 }

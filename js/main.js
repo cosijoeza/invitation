@@ -118,12 +118,6 @@ window.addEventListener("resize", () => showGallery(galleryIndex));
 showGallery(0);
 startAutoplay();
 
-document.querySelector(".rsvp-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  document.querySelector(".form-status").textContent = "Gracias. Tu respuesta ha sido recibida.";
-  event.currentTarget.reset();
-});
-
 const autoScroll = (() => {
   const CONFIG = {
     speed: 40,
@@ -138,7 +132,7 @@ const autoScroll = (() => {
 
   const root = document.documentElement;
   const hero = document.querySelector(".hero");
-  const rsvp = document.querySelector(".rsvp");
+  const rsvp = document.querySelector(".after-party");
 
   function stop({ removeListeners = true } = {}) {
     active = false;
