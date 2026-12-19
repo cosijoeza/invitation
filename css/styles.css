@@ -88,7 +88,7 @@ body {
 .event-copy { display: flex; flex-direction: column; justify-content: center; padding: 3.5rem; }
 .event-copy h1 {color:#fff; margin: 0px;}
 .event-copy h2 { margin: 0; font-family: "Playfair Display", serif; font-size: clamp(2rem, 4vw, 3rem); }
-.event-copy h3 { /*margin: 0 0 1.5rem;*/ font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color:#fff }
+.event-copy h3 { /*margin: 0 0 1.5rem;*/ font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color:#fff; margin: 3px;}
 .event-copy p { color: #777; line-height: 1.9; font-size: .82rem; }
 
 .section-heading { text-align: center; }
@@ -125,7 +125,8 @@ body {
 .after-party-text {margin: 50px 0px;}
 
 .vendors { background: #9CAB8D; }
-.vendors-font{background-image: url("../img/fonts/bg-watercolor-05.jpg"); background-repeat: no-repeat; padding: 35px 40px;}
+/* .vendors-font{background-image: url("../img/fonts/bg-watercolor-05.jpg"); background-repeat: no-repeat; padding: 35px 40px;} */
+.vendors-font{background-image: url("../img/engaged/engaged_14_copy.png"); background-repeat: no-repeat; padding: 35px 40px;}
 .vendors-happiness {width: 102%;}
 .vendors p { margin: 0px; color: #505050; }
 .vendors h1 { font-family: "Great Vibes", cursive; color:#000; margin: 3px 0px; /*-webkit-text-stroke: 0.015px #000000;*/}
@@ -141,6 +142,7 @@ body {
 
 
 .section-heading.light { color: white; }
+.section-heading.light p{line-height: 1.4; font-size:0.99rem; color: #777;}
 .vendor-grid { max-width: 1000px; margin: 2rem auto 0; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; gap: 2rem; }
 .vendor-grid img { width: 100%; max-width: 110px; margin: auto; filter: brightness(0) invert(1); opacity: .75; }
 .blog { min-height: 220px; padding: 5rem 8%; }
@@ -177,7 +179,7 @@ body {
   .friends-grid { grid-template-columns: 1fr 1fr; gap: .5rem; }
   .friends-grid article img { width: 130px; height: 130px; }
   .after-party { min-height: 520px; align-items: flex-end; padding: 3rem 7%; background-attachment: scroll; }
-  .after-party > div { margin-left: 0; }
+  .after-party > div { margin-left: 0; text-align: center;}
   .after-party h2 { font-size: 2.4rem; }
   .vendor-grid { grid-template-columns: repeat(3, 1fr); }
   .rsvp-form { grid-template-columns: 1fr; }
@@ -246,7 +248,7 @@ img {
 }
 
 .welcome-content h1 {
-  margin: 0;
+  margin: 20px 0px 15px 0px;
   font-family: "Great Vibes", cursive;
   font-size: clamp(3.2rem, 8vw, 7rem);
   font-weight: 400;
@@ -255,8 +257,6 @@ img {
 
 .welcome-content p {
   margin: 1rem 0 0;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(2rem, 2.4vw, 1.5rem);
   letter-spacing: 0.06em;
 }
 
@@ -269,8 +269,8 @@ img {
 
 .welcome-content .welcome-open,
 .event-map a {
+  margin-top: 25px;
   display: inline-block;
-  margin-top: 1.5rem;
   padding: 0.7rem 1.2rem;
   color: white;
   border-bottom: 1px solid white;
