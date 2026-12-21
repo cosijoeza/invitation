@@ -1,14 +1,16 @@
-@font-face{
-  font-family: 'AlexBrush-Regular';
-   src:url('../fonts/AlexBrush-Regular.ttf') format('truetype');
-}
-
 :root {
   color-scheme: light;
-  --sage: #80917e;
+  --primary: #80917e;
+  --primary-dark: #364a3b;
+  --primary-soft: #9cab8d;
+  --secondary: #d3c7b8;
   --cream: #f3f0e8;
-  --gold: #bba48b;
+  --gold: #d7b47a;
   --ink: #2c302d;
+  --muted: #777777;
+  --muted-dark: #505050;
+  --white: #ffffff;
+  --sage: var(--primary);
 }
 
 * {
@@ -27,15 +29,22 @@ body {
   margin: 0;
   color: var(--ink);
   font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-.box-front {background-image: url("../assets/img/engaged/engaged_6.JPG");background-position: center center;background-size: cover;}
-.box-layer {position: absolute; width: 100%; height: 100%; transition: all 0.5s ease-in-out;}
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.9;
+}
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 1000; padding: .75rem 1rem; background: white; }
 .skip-link:focus { top: 1rem; }
-:focus-visible { outline: 3px solid #d7b47a; outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 
 .site-header { position: absolute; z-index: 20; top: 0; left: 0; right: 0; padding: 1rem 3rem; }
 .main-nav { display: flex; justify-content: center; gap: 2rem; }
@@ -67,29 +76,28 @@ body {
 .couple h2, .couple h3 { font-family: "Playfair Display", serif; }
 .couple h2 { margin-bottom: .35rem; font-size: clamp(1.8rem, 3vw, 2.8rem); }
 .couple h3 { margin-top: 0; font-size: .72rem; text-transform: uppercase; letter-spacing: .15em; }
-.couple p { text-align:justify; color: #777; font-size: .82rem; line-height: 1.9; }
+.couple p { text-align: justify; color: var(--muted); font-size: .82rem; line-height: 1.9; }
 .couple-image img { width: 100%; max-height: 520px; object-fit: contain; }
 .couple-img-font{  width: 100%; height: 650px; background-image: url("../assets/img/couple/couple_0.JPG.JPG");min-height: 450px;background-attachment: fixed;background-position: center;background-repeat: no-repeat;background-size: cover;display: flex;align-items: center;justify-content: center;color: white; padding:35px 31px !important;}
 .couple-letter {background-size: cover;background-position: center;background-repeat: no-repeat;}
 .couple-img-groom { background-image: url("../assets/img/fonts/bg-watercolor-02.jpg"); margin:15px 0px; }
 .couple-img-bride { background-image: url("../assets/img/fonts/bg-watercolor.jpg"); }
 .couple-letter-content { padding: 1px 25px}
-.couple-letter h1 { text-align: center; font-family: "Great Vibes", cursive; color: #000;}
-.couple-letter h6 {text-align: center; color: #6E6E6E; margin: auto;}
+.couple-letter h1 { text-align: center; font-family: "Great Vibes", cursive; color: var(--ink);}
+.couple-letter h6 {text-align: center; color: var(--muted); margin: auto;}
 
 .events { padding: 0px; background: var(--cream); }
-.event-card { max-width: 1100px; margin: 0 auto 4rem; display: grid; grid-template-columns: 1fr 1fr; background: #80917e; }
+.event-card { max-width: 1100px; margin: 0 auto 4rem; display: grid; grid-template-columns: 1fr 1fr; background: var(--primary); }
 .event-card:last-child { margin-bottom: 0; }
 .event-map { min-height: 390px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; color: white; background: linear-gradient(rgba(54,74,59,.45),rgba(54,74,59,.45)), url("../assets/img/event/event_000.JPG") center/cover; }
-.event-card.reverse .event-map { background-image: linear-gradient(rgba(54,74,59,.45),rgba(54,74,59,.45)), url("https://wedding.nicdark.com/wedding-day/wp-content/uploads/sites/7/2023/02/c-paral-14.jpg"); }
 .event-map h3 { margin: .5rem 0; font-family: "Playfair Display", serif; font-size: 1.46rem; }
 .event-map p { max-width: 310px; font-size: .78rem; line-height: 1.7; }
 .event-map a { margin-top: 1rem; padding: .7rem 1.2rem; color: white; border-bottom: 1px solid white; text-decoration: none; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; }
 .event-copy { display: flex; flex-direction: column; justify-content: center; padding: 3.5rem; background-image: url("../assets/img/fonts/bg-watercolor-05.jpg");}
-.event-copy h1 {color:#505050; margin: 1px; font-size: x-large; font-family: "Playfair Display"}
-.event-copy h2 { margin: 2px; font-family: "Playfair Display", serif; font-size:large; color:#505050; }
-.event-copy h3 { /*margin: 0 0 1.5rem;*/ font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; color:#505050; margin: 3px;}
-.event-copy p { color: #777; line-height: 1.9; font-size: .82rem; }
+.event-copy h1 {color: var(--muted-dark); margin: 1px; font-size: clamp(1.25rem, 2vw, 1.5rem); font-family: "Playfair Display", serif;}
+.event-copy h2 { margin: 2px; font-family: "Playfair Display", serif; font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--muted-dark); }
+.event-copy h3 { font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted-dark); margin: 3px;}
+.event-copy p { color: var(--muted); line-height: 1.9; font-size: .82rem; }
 
 .section-heading { text-align: center; }
 .section-heading h2 { margin: 0; font-family: "Playfair Display", serif; font-size: clamp(2rem, 4vw, 3rem); }
@@ -108,44 +116,34 @@ body {
   .organization-grid { grid-template-columns: 1fr; gap: 2rem; }
   .gallery-track { grid-auto-columns: 100%; }
 }
-.menu-copy h2 { font-family: "Playfair Display", serif; font-size: 2.5rem; }
-.menu-copy p { color: #777; line-height: 1.9; font-size: .82rem; }
-
-.friends { padding: 5rem 8%; background: var(--cream); }
-.friends-grid { max-width: 700px; margin: 2.5rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; text-align: center; }
-.friends-grid article img { width: 170px; height: 170px; margin: 0 auto 1rem; border-radius: 50%; object-fit: cover; }
-.friends-grid h3 { font-family: "Playfair Display", serif; }
 .after-party { min-height: 520px; /*display: flex;*/ align-items: center; padding: 5rem 8%; color: white; background: linear-gradient(rgba(45,55,48,.35),rgba(45,55,48,.35)), url("../assets/img/engaged/engaged_64.JPG") center/cover fixed; }
 .after-party > div { max-width: 540px; margin-left: 52%; }
 .after-party span { font-size: .68rem; text-transform: uppercase; letter-spacing: .15em; }
 .after-party h2 { margin: .4rem 0 1.5rem; font-family: "Playfair Display", serif; font-size: 3rem; }
 .after-party p { font-size: .82rem; line-height: 1.9; }
 .after-party-map{ /*min-height: 390px; display: flex; flex-direction: column; */justify-content: center; align-items: center; text-align: center; /*padding: 2rem;*/ color: white; }
-.after-party-map a{ margin-top: 1rem; padding: .7rem 1.2rem; color: white; border-bottom: 1px solid white; text-decoration: none; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; background-color: #FFFFFF33;}
+.after-party-map a{ margin-top: 1rem; padding: .7rem 1.2rem; color: var(--white); border-bottom: 1px solid var(--white); text-decoration: none; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; background-color: rgba(255,255,255,.2);}
 .after-party-text {margin: 50px 0px;}
 
-.vendors { background: #9CAB8D; }
+.vendors { background: var(--primary-soft); }
 .vendors-font{background-image:  linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("../assets/img/fonts/bg-watercolor-11.jpeg"); background-repeat: no-repeat; padding: 35px 40px;}
 .vendors-happiness {width: 102%;}
 .vendors-separator {filter: brightness(0) invert(1);}
-.vendors p { margin: 0px; color: #505050; }
-.vendors h1 { font-family: "Great Vibes", cursive; color:#fff; margin: 3px 0px; /*-webkit-text-stroke: 0.015px #000000;*/}
-.vendors h3 { color: #505050; }
-.vendors h4 { color: #D3C7B8; }
+.vendors p { margin: 0px; color: var(--muted-dark); }
+.vendors h1 { font-family: "Great Vibes", cursive; color: var(--white); margin: 3px 0px;}
+.vendors h3 { color: var(--muted-dark); }
+.vendors h4 { color: var(--secondary); }
 .vendors article div{ padding: 2px 0px; }
 
-.gratitude { background: #9CAB8D; }
+.gratitude { background: var(--primary-soft); }
 .gratitude-font{background-image: url("../assets/img/fonts/bg-watercolor-05.jpg"); background-repeat: no-repeat; padding: 5px 40px;}
 .gratitude-happiness {width: 102%;}
-.gratitude h1 { font-family: "Great Vibes", cursive; color:#505050; margin: 3px 0px; /*webkit-text-stroke: 0.015px #000000;*/}
-.gratitude h4 { margin: 10px; color: #505050; }
+.gratitude h1 { font-family: "Great Vibes", cursive; color:var(--muted-dark); margin: 3px 0px;}
+.gratitude h4 { margin: 10px; color: var(--muted-dark); }
 
 
 .section-heading.light { color: white; }
-.section-heading.light p{margin:1px; line-height: 1.4; font-size:0.99rem; color: #fff;}
-.vendor-grid { max-width: 1000px; margin: 2rem auto 0; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; gap: 2rem; }
-.vendor-grid img { width: 100%; max-width: 110px; margin: auto; filter: brightness(0) invert(1); opacity: .75; }
-.blog { min-height: 220px; padding: 5rem 8%; }
+.section-heading.light p{margin:1px; line-height: 1.4; font-size:0.99rem; color: var(--white);}
 
 @media (max-width: 900px) {
   .countdown { grid-template-columns: 1fr; text-align: center; }
@@ -170,20 +168,14 @@ body {
   .couple { grid-template-columns: 1fr; padding: 4rem 7%; }
   .couple article:first-child { text-align: left; justify-self: start; }
   .couple-image { grid-row: 2; max-width: 355px; margin: auto; }
-  .event-card, .event-card.reverse { grid-template-columns: 1fr; }
-  .event-card.reverse .event-copy { grid-row: 2; }
+  .event-card { grid-template-columns: 1fr; }
   .event-map { min-height: 300px; }
   .organization-grid { grid-template-columns: 1fr; }
   .gallery-track { grid-auto-columns: 100%; }
   .gallery-track img { height: 320px; }
-  .friends-grid { grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .friends-grid article img { width: 130px; height: 130px; }
   .after-party { min-height: 520px; align-items: flex-end; padding: 3rem 7%; background-attachment: scroll; }
   .after-party > div { margin-left: 0; text-align: center;}
   .after-party h2 { font-size: 2.4rem; }
-  .vendor-grid { grid-template-columns: repeat(3, 1fr); }
-  .rsvp-form { grid-template-columns: 1fr; }
-  .rsvp-form button { width: 100%; margin-top: .5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -292,6 +284,6 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .welcome-content,
   .welcome-overlay {
-    transition-duration: 800ms;
+    transition: none;
   }
 }

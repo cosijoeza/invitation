@@ -31,6 +31,7 @@ document.addEventListener("keydown", startBackgroundMusic);
 const heroSlides = [...document.querySelectorAll(".hero-slide")];
 const heroDots = [...document.querySelectorAll(".hero-dots button")];
 let heroIndex = 0;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function showHero(index) {
   heroIndex = (index + heroSlides.length) % heroSlides.length;
@@ -41,10 +42,12 @@ function showHero(index) {
 document.querySelector(".hero-prev").addEventListener("click", () => showHero(heroIndex - 1));
 document.querySelector(".hero-next").addEventListener("click", () => showHero(heroIndex + 1));
 heroDots.forEach((dot, index) => dot.addEventListener("click", () => showHero(index)));
-let heroTimer = setInterval(() => showHero(heroIndex + 1), 3000);
-document.querySelector(".hero").addEventListener("mouseenter", () => clearInterval(heroTimer));
+let heroTimer = reduceMotion ? null : setInterval(() => showHero(heroIndex + 1), 3000);
+document.querySelector(".hero").addEventListener("mouseenter", () => {
+  if (heroTimer) clearInterval(heroTimer);
+});
 document.querySelector(".hero").addEventListener("mouseleave", () => {
-  heroTimer = setInterval(() => showHero(heroIndex + 1), 3000);
+  if (!reduceMotion) heroTimer = setInterval(() => showHero(heroIndex + 1), 3000);
 });
 
 const menuToggle = document.querySelector(".menu-toggle");
@@ -106,6 +109,7 @@ function showGallery(index) {
 }
 
 function startAutoplay() {
+  if (reduceMotion) return;
   stopAutoplay();
   autoplayTimer = setInterval(() => {
     showGallery(galleryIndex + 1);
