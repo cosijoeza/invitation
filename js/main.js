@@ -3,7 +3,9 @@
 // Music background
 
 const backgroundMusic = document.getElementById("background-music");
-backgroundMusic.volume = 0.4;
+if (backgroundMusic) {
+  backgroundMusic.volume = 0.4;
+}
 
 function removeMusicInteractionListeners() {
   document.removeEventListener("pointerdown", startBackgroundMusic);
@@ -11,6 +13,7 @@ function removeMusicInteractionListeners() {
 }
 
 function startBackgroundMusic() {
+  if (!backgroundMusic) return;
   const playPromise = backgroundMusic.play();
 
   if (playPromise !== undefined) {
@@ -34,33 +37,43 @@ let heroIndex = 0;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function showHero(index) {
+  if (!heroSlides.length) return;
   heroIndex = (index + heroSlides.length) % heroSlides.length;
   heroSlides.forEach((slide, i) => slide.classList.toggle("active", i === heroIndex));
   heroDots.forEach((dot, i) => dot.classList.toggle("active", i === heroIndex));
 }
 
-document.querySelector(".hero-prev").addEventListener("click", () => showHero(heroIndex - 1));
-document.querySelector(".hero-next").addEventListener("click", () => showHero(heroIndex + 1));
+const heroPrev = document.querySelector(".hero-prev");
+const heroNext = document.querySelector(".hero-next");
+const heroSection = document.querySelector(".hero");
+
+if (heroPrev) heroPrev.addEventListener("click", () => showHero(heroIndex - 1));
+if (heroNext) heroNext.addEventListener("click", () => showHero(heroIndex + 1));
 heroDots.forEach((dot, index) => dot.addEventListener("click", () => showHero(index)));
+
 let heroTimer = reduceMotion ? null : setInterval(() => showHero(heroIndex + 1), 3000);
-document.querySelector(".hero").addEventListener("mouseenter", () => {
-  if (heroTimer) clearInterval(heroTimer);
-});
-document.querySelector(".hero").addEventListener("mouseleave", () => {
-  if (!reduceMotion) heroTimer = setInterval(() => showHero(heroIndex + 1), 3000);
-});
+if (heroSection) {
+  heroSection.addEventListener("mouseenter", () => {
+    if (heroTimer) clearInterval(heroTimer);
+  });
+  heroSection.addEventListener("mouseleave", () => {
+    if (!reduceMotion) heroTimer = setInterval(() => showHero(heroIndex + 1), 3000);
+  });
+}
 
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
-menuToggle.addEventListener("click", () => {
-  const open = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!open));
-  mainNav.classList.toggle("open", !open);
-});
-mainNav.addEventListener("click", () => {
-  mainNav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-});
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!open));
+    mainNav.classList.toggle("open", !open);
+  });
+  mainNav.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+}
 
 // Time for wedding
 
@@ -71,10 +84,15 @@ function updateCountdown() {
   const hours = Math.floor((distance / 3600000) % 24);
   const minutes = Math.floor((distance / 60000) % 60);
   const seconds = Math.floor((distance / 1000) % 60);
-  document.querySelector('[data-count="days"]').textContent = String(days).padStart(2, "0");
-  document.querySelector('[data-count="hours"]').textContent = String(hours).padStart(2, "0");
-  document.querySelector('[data-count="minutes"]').textContent = String(minutes).padStart(2, "0");
-  document.querySelector('[data-count="seconds"]').textContent = String(seconds).padStart(2, "0");
+  const daysEl = document.querySelector('[data-count="days"]');
+  const hoursEl = document.querySelector('[data-count="hours"]');
+  const minutesEl = document.querySelector('[data-count="minutes"]');
+  const secondsEl = document.querySelector('[data-count="seconds"]');
+
+  if (daysEl) daysEl.textContent = String(days).padStart(2, "0");
+  if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+  if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+  if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
@@ -82,11 +100,11 @@ setInterval(updateCountdown, 1000);
 // Gallery slides
 
 const galleryTrack = document.querySelector(".gallery-track");
-const galleryImages = [...galleryTrack.querySelectorAll("img")];
+const galleryImages = galleryTrack ? [...galleryTrack.querySelectorAll("img")] : [];
 const carousel = document.querySelector(".gallery-carousel");
 
 let galleryIndex = 0;
-const autoplayDelay = 2000; // 2 segundos: ritmo medianamente rápido
+const autoplayDelay = 2000;
 let autoplayTimer = null;
 
 function getVisibleCount() {
@@ -94,6 +112,7 @@ function getVisibleCount() {
 }
 
 function showGallery(index) {
+  if (!galleryTrack || !galleryImages.length) return;
   const visible = getVisibleCount();
   const maxIndex = Math.max(0, galleryImages.length - visible);
 
@@ -109,7 +128,7 @@ function showGallery(index) {
 }
 
 function startAutoplay() {
-  if (reduceMotion) return;
+  if (reduceMotion || !galleryImages.length) return;
   stopAutoplay();
   autoplayTimer = setInterval(() => {
     showGallery(galleryIndex + 1);
@@ -123,21 +142,26 @@ function stopAutoplay() {
   }
 }
 
-carousel.addEventListener("mouseenter", stopAutoplay);
-carousel.addEventListener("mouseleave", startAutoplay);
+if (carousel) {
+  carousel.addEventListener("mouseenter", stopAutoplay);
+  carousel.addEventListener("mouseleave", startAutoplay);
+}
 window.addEventListener("resize", () => showGallery(galleryIndex));
 
 showGallery(0);
 startAutoplay();
 
-// Autoscroll
+// Autoscroll (corregido para iPhone / Safari)
 
 const autoScroll = (() => {
   const CONFIG = {
     speed: 40,
+    initialDelay: 1200,
+    touchGraceMs: 400,
   };
 
   let active = false;
+  let startedAt = 0;
   let initialTimer = null;
   let frameId = null;
   let previousTime = null;
@@ -147,6 +171,30 @@ const autoScroll = (() => {
   const root = document.documentElement;
   const hero = document.querySelector(".hero");
   const rsvp = document.querySelector(".organization");
+
+  function scrollToY(y) {
+    try {
+      window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    } catch {
+      window.scrollTo(0, y);
+    }
+  }
+
+  function getScrollTop() {
+    return window.scrollY || window.pageYOffset || root.scrollTop || 0;
+  }
+
+  function getDocumentBottom() {
+    const scrollHeight = Math.max(
+      root.scrollHeight,
+      document.body ? document.body.scrollHeight : 0
+    );
+    const viewportHeight = window.visualViewport
+      ? window.visualViewport.height
+      : window.innerHeight;
+
+    return Math.max(0, scrollHeight - viewportHeight);
+  }
 
   function stop({ removeListeners = true } = {}) {
     active = false;
@@ -173,11 +221,9 @@ const autoScroll = (() => {
     stop();
   }
 
-  function removeCancellationListeners() {
-    document.removeEventListener("click", cancel);
-    document.removeEventListener("touchstart", cancel);
-    document.removeEventListener("wheel", cancel);
-    document.removeEventListener("keydown", cancelKey);
+  function handleTouchCancel() {
+    if (performance.now() - startedAt < CONFIG.touchGraceMs) return;
+    cancel();
   }
 
   function cancelKey(event) {
@@ -192,42 +238,43 @@ const autoScroll = (() => {
     }
   }
 
+  function removeCancellationListeners() {
+    window.removeEventListener("touchmove", handleTouchCancel);
+    window.removeEventListener("wheel", cancel);
+    window.removeEventListener("keydown", cancelKey);
+  }
+
   function addCancellationListeners() {
-    document.addEventListener("click", cancel, { passive: true });
-    document.addEventListener("touchstart", cancel, { passive: true });
-    document.addEventListener("wheel", cancel, { passive: true });
-    document.addEventListener("keydown", cancelKey);
+    window.addEventListener("touchmove", handleTouchCancel, { passive: true });
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("keydown", cancelKey);
   }
 
   function animate(timestamp) {
-    if (!active) {
-      return;
-    }
+    if (!active) return;
 
     if (previousTime === null) {
       previousTime = timestamp;
     }
 
-    const elapsedSeconds = (timestamp - previousTime) / 1000;
+    const elapsedSeconds = Math.min((timestamp - previousTime) / 1000, 0.1);
     previousTime = timestamp;
     const distance = CONFIG.speed * elapsedSeconds;
 
-    if (phase === "down") {
-      const documentBottom = Math.max(
-        0,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
+    const currentY = getScrollTop();
 
-      const nextPosition = Math.min(window.scrollY + distance, documentBottom);
-      window.scrollTo(0, nextPosition);
+    if (phase === "down") {
+      const documentBottom = getDocumentBottom();
+      const nextPosition = Math.min(currentY + distance, documentBottom);
+      scrollToY(nextPosition);
 
       if (nextPosition >= documentBottom - 1) {
         phase = "up";
         previousTime = null;
       }
     } else {
-      const nextPosition = Math.max(window.scrollY - distance, rsvpTarget);
-      window.scrollTo(0, nextPosition);
+      const nextPosition = Math.max(currentY - distance, rsvpTarget);
+      scrollToY(nextPosition);
 
       if (nextPosition <= rsvpTarget + 1) {
         stop();
@@ -248,20 +295,21 @@ const autoScroll = (() => {
       return;
     }
 
+    const documentBottom = getDocumentBottom();
+    if (documentBottom <= 0) return;
+
     active = true;
+    startedAt = performance.now();
     phase = "down";
     previousTime = null;
 
     rsvpTarget = Math.min(
-      rsvp.getBoundingClientRect().top + window.scrollY,
-      Math.max(
-        0,
-        document.documentElement.scrollHeight - window.innerHeight
-      )
+      rsvp.getBoundingClientRect().top + getScrollTop(),
+      documentBottom
     );
 
-    window.scrollTo(0, hero.getBoundingClientRect().top + window.scrollY);
     root.classList.add("auto-scroll-active");
+    scrollToY(Math.min(hero.getBoundingClientRect().top + getScrollTop(), documentBottom));
     addCancellationListeners();
 
     initialTimer = window.setTimeout(() => {
