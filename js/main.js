@@ -1,5 +1,7 @@
 "use strict";
 
+// Music background
+
 const backgroundMusic = document.getElementById("background-music");
 backgroundMusic.volume = 0.4;
 
@@ -24,6 +26,8 @@ window.addEventListener("load", startBackgroundMusic);
 document.addEventListener("pointerdown", startBackgroundMusic);
 document.addEventListener("keydown", startBackgroundMusic);
 
+// First slides
+
 const heroSlides = [...document.querySelectorAll(".hero-slide")];
 const heroDots = [...document.querySelectorAll(".hero-dots button")];
 let heroIndex = 0;
@@ -37,10 +41,10 @@ function showHero(index) {
 document.querySelector(".hero-prev").addEventListener("click", () => showHero(heroIndex - 1));
 document.querySelector(".hero-next").addEventListener("click", () => showHero(heroIndex + 1));
 heroDots.forEach((dot, index) => dot.addEventListener("click", () => showHero(index)));
-let heroTimer = setInterval(() => showHero(heroIndex + 1), 6000);
+let heroTimer = setInterval(() => showHero(heroIndex + 1), 3000);
 document.querySelector(".hero").addEventListener("mouseenter", () => clearInterval(heroTimer));
 document.querySelector(".hero").addEventListener("mouseleave", () => {
-  heroTimer = setInterval(() => showHero(heroIndex + 1), 6000);
+  heroTimer = setInterval(() => showHero(heroIndex + 1), 3000);
 });
 
 const menuToggle = document.querySelector(".menu-toggle");
@@ -54,6 +58,8 @@ mainNav.addEventListener("click", () => {
   mainNav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
 });
+
+// Time for wedding
 
 const weddingDate = new Date("2027-01-09T08:00:00");
 function updateCountdown() {
@@ -69,6 +75,8 @@ function updateCountdown() {
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+// Gallery slides
 
 const galleryTrack = document.querySelector(".gallery-track");
 const galleryImages = [...galleryTrack.querySelectorAll("img")];
@@ -118,6 +126,8 @@ window.addEventListener("resize", () => showGallery(galleryIndex));
 showGallery(0);
 startAutoplay();
 
+// Autoscroll
+
 const autoScroll = (() => {
   const CONFIG = {
     speed: 40,
@@ -132,7 +142,7 @@ const autoScroll = (() => {
 
   const root = document.documentElement;
   const hero = document.querySelector(".hero");
-  const rsvp = document.querySelector(".after-party");
+  const rsvp = document.querySelector(".organization");
 
   function stop({ removeListeners = true } = {}) {
     active = false;
