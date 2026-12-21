@@ -82,13 +82,13 @@ body {
 .event-card:last-child { margin-bottom: 0; }
 .event-map { min-height: 390px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; color: white; background: linear-gradient(rgba(54,74,59,.45),rgba(54,74,59,.45)), url("../img/event/event_000.JPG") center/cover; }
 .event-card.reverse .event-map { background-image: linear-gradient(rgba(54,74,59,.45),rgba(54,74,59,.45)), url("https://wedding.nicdark.com/wedding-day/wp-content/uploads/sites/7/2023/02/c-paral-14.jpg"); }
-.event-map h3 { margin: .5rem 0; font-family: "Playfair Display", serif; font-size: 1.8rem; }
+.event-map h3 { margin: .5rem 0; font-family: "Playfair Display", serif; font-size: 1.46rem; }
 .event-map p { max-width: 310px; font-size: .78rem; line-height: 1.7; }
 .event-map a { margin-top: 1rem; padding: .7rem 1.2rem; color: white; border-bottom: 1px solid white; text-decoration: none; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; }
 .event-copy { display: flex; flex-direction: column; justify-content: center; padding: 3.5rem; background-image: url("../img/fonts/bg-watercolor-05.jpg");}
-.event-copy h1 {color:#fff; margin: 0px;}
-.event-copy h2 { margin: 0; font-family: "Playfair Display", serif; font-size: clamp(2rem, 4vw, 3rem); }
-.event-copy h3 { /*margin: 0 0 1.5rem;*/ font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color:#fff; margin: 3px;}
+.event-copy h1 {color:#505050; margin: 1px; font-size: x-large; font-family: "Playfair Display"}
+.event-copy h2 { margin: 2px; font-family: "Playfair Display", serif; font-size:large; color:#505050; }
+.event-copy h3 { /*margin: 0 0 1.5rem;*/ font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; color:#505050; margin: 3px;}
 .event-copy p { color: #777; line-height: 1.9; font-size: .82rem; }
 
 .section-heading { text-align: center; }
