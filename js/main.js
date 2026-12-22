@@ -310,7 +310,7 @@ const autoScroll = (() => {
 
     root.classList.add("auto-scroll-active");
     scrollToY(Math.min(hero.getBoundingClientRect().top + getScrollTop(), documentBottom));
-    //addCancellationListeners();
+    addCancellationListeners();
 
     initialTimer = window.setTimeout(() => {
       initialTimer = null;
